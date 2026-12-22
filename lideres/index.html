@@ -3,7 +3,7 @@
 <title>Episkopos · PGs Koinonia</title>
 <link rel="manifest" href="manifest-episkopos.json">
 <meta name="theme-color" content="#AD1E2E">
-<meta name="build" content="20261222170317">
+<meta name="build" content="20261222182030">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Episkopos">
@@ -555,6 +555,34 @@
   .meupg .mp-acoes{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
   .meupg button.btn-g{all:unset; cursor:pointer; box-sizing:border-box; display:inline-flex; align-items:center; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:8px; background:var(--accent); color:#fff; min-height:38px;}
   .meupg button.btn-g.ghost{background:var(--surface); color:var(--accent-ink); border:1px solid var(--border);}
+
+
+  .bloco{margin-top:18px;}
+  .bloco-cab{all:unset; box-sizing:border-box; cursor:pointer; width:100%; display:flex; align-items:center; gap:10px; padding:11px 14px; background:var(--accent-soft); border-radius:12px; min-height:46px;}
+  .bloco-cab:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+  .bloco-cab .bc-t{font-weight:700; font-size:15px; color:var(--ink); flex:1;}
+  .bloco-cab .bc-selo{font-size:11px; font-weight:700; background:var(--accent); color:#fff; border-radius:99px; padding:3px 9px;}
+  .bloco-cab .bc-seta{font-size:14px; color:var(--accent-ink); transition:transform .15s;}
+  .bloco.fechado .bc-seta{transform:rotate(-90deg);}
+  .bloco.fechado .bloco-corpo{display:none;}
+  .bloco .bloco-corpo .avisos, .bloco .bloco-corpo .licao{margin-top:10px;}
+  .bloco-vazio{font-size:13.5px; color:var(--ink-muted); margin:10px 4px 0;}
+  .licao{background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--warn); border-radius:14px; box-shadow:var(--shadow); padding:16px 18px; margin-top:14px;}
+  .licao .lc-lab{font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; font-weight:700; color:var(--warn);}
+  .licao .lc-serie{font-family:"Spectral",Georgia,serif; font-size:20px; font-weight:600; margin-top:3px; line-height:1.25;}
+  .licao .lc-sub{font-size:14px; color:var(--ink-muted); margin-top:2px;}
+  .lc-bt{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
+  a.btn-g{box-sizing:border-box; display:inline-flex; align-items:center; text-decoration:none; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:8px; background:var(--accent); color:#fff; min-height:38px; cursor:pointer;}
+  a.btn-g.ghost{background:var(--surface); color:var(--accent-ink); border:1px solid var(--border);}
+  .meupg a.btn-g{box-sizing:border-box; display:inline-flex; align-items:center; text-decoration:none; font-size:12.5px; font-weight:600; padding:9px 14px; border-radius:8px; min-height:38px;}
+  .licao .lc-todas{all:unset; cursor:pointer; display:block; margin-top:10px; font-size:12.5px; font-weight:600; color:var(--accent-ink); padding:6px 0;}
+  .lc-intro{font-size:14px; color:var(--ink-muted); max-width:62ch; margin:4px 0 14px;}
+  .lc-serie-bloco{background:var(--surface); border:1px solid var(--border); border-radius:12px; margin-bottom:10px; padding:4px 16px;}
+  .lc-serie-bloco summary{cursor:pointer; font-weight:700; padding:12px 0; font-size:15px; display:flex; justify-content:space-between; gap:10px;}
+  .lc-serie-bloco summary span{font-weight:500; font-size:12px; color:var(--ink-muted);}
+  .lc-ep{padding:10px 0 14px; border-top:1px solid var(--border);}
+  .lc-ep-t{font-size:14px;} .lc-ep-t small{display:block; color:var(--ink-muted); font-size:11.5px; margin-top:2px;}
+  .lc-sub-link{margin-top:6px;}
   .meupg .mp-form{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;}
   .meupg .mp-form .fselect{flex:1 1 180px; min-height:42px; font-size:14px;}
   .mp-lembrete{all:unset; cursor:pointer; box-sizing:border-box; display:flex; flex-direction:column; gap:1px; width:100%; margin-top:12px; padding:11px 13px; border-radius:10px; background:var(--warn-soft); border:1px solid var(--warn-pure);}
@@ -779,6 +807,8 @@ const ICONS = {
   wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12c0 1.9.5 3.6 1.4 5.1L2 22l5-1.3c1.4.8 3.1 1.2 4.9 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18.1c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3C4.1 15 3.7 13.5 3.7 12c0-4.6 3.7-8.3 8.3-8.3s8.3 3.7 8.3 8.3-3.7 8.3-8.3 8.3zm4.5-6.2c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.7-.3-1.5-.8-2.1-1.5-.5-.5-.9-1.1-1-1.3-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s1 2.5 1.1 2.7c.1.2 2 3 4.8 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>'
 };
 
+const LICOES = [{"serie": "Discípulos como nós", "ep": 4, "sub": "Priscila e Áquila", "url": "https://pgskoinonia.substack.com/p/discipulos-como-nos-ep04", "pod": "", "data": "2026-11-21"}, {"serie": "Discípulos como nós", "ep": 3, "sub": "Lídia", "url": "https://pgskoinonia.substack.com/p/discipulos-como-nos-ep03", "pod": "https://pgskoinonia.substack.com/p/podcast-discipulos-como-nos-ep03", "data": "2026-11-15"}, {"serie": "Discípulos como nós", "ep": 2, "sub": "Ananias", "url": "https://pgskoinonia.substack.com/p/discipulos-como-nos-ep02", "pod": "https://pgskoinonia.substack.com/p/podcast-discipulos-como-nos-ep02", "data": "2026-11-08"}, {"serie": "Discípulos como nós", "ep": 1, "sub": "Barnabé", "url": "https://pgskoinonia.substack.com/p/discipulos-como-nos-ep01", "pod": "https://pgskoinonia.substack.com/p/podcast-discipulos-como-nos-ep01", "data": "2026-10-31"}, {"serie": "Maturidade do discípulo", "ep": 4, "sub": "Perdão", "url": "https://pgskoinonia.substack.com/p/maturidade-do-discipulo-ep04", "pod": "", "data": "2026-10-25"}, {"serie": "Maturidade do discípulo", "ep": 3, "sub": "Perseverança", "url": "https://pgskoinonia.substack.com/p/maturidade-do-discipulo-ep03", "pod": "", "data": "2026-10-17"}, {"serie": "Maturidade do discípulo", "ep": 2, "sub": "Unidade", "url": "https://pgskoinonia.substack.com/p/maturidade-do-discipulo-ep02", "pod": "https://pgskoinonia.substack.com/p/podcast-maturidade-do-discipulo-ep02", "data": "2026-10-10"}, {"serie": "Maturidade do discípulo", "ep": 1, "sub": "Tolerância", "url": "https://pgskoinonia.substack.com/p/maturidade-do-discipulo-ep01", "pod": "https://pgskoinonia.substack.com/p/podcast-maturidade-do-discipulo-ep01", "data": "2026-10-03"}, {"serie": "Incomodados e inconformados", "ep": 4, "sub": "Cuidando de quem precisa ser cuidado", "url": "https://pgskoinonia.substack.com/p/incomodados-e-inconformados-ep04", "pod": "", "data": "2026-09-26"}, {"serie": "Incomodados e inconformados", "ep": 3, "sub": "Pagando o preço da cura", "url": "https://pgskoinonia.substack.com/p/incomodados-e-inconformados-ep03", "pod": "https://pgskoinonia.substack.com/p/podcast-incomodados-e-inconformados-188", "data": "2026-09-19"}, {"serie": "Incomodados e inconformados", "ep": 2, "sub": "Atenção com quem necessita", "url": "https://pgskoinonia.substack.com/p/incomodados-e-inconformados-ep02", "pod": "https://pgskoinonia.substack.com/p/podcast-incomodados-e-inconformados-4fa", "data": "2026-09-12"}, {"serie": "Incomodados e inconformados", "ep": 1, "sub": "Não mantenha distância", "url": "https://pgskoinonia.substack.com/p/incomodados-e-inconformados-ep01", "pod": "https://pgskoinonia.substack.com/p/podcast-incomodados-e-inconformados", "data": "2026-09-05"}];   // lido do Substack na hora da publicação
+const SUBSTACK_URL = "https://pgskoinonia.substack.com/";
 const AVISOS = [{"titulo": "Obrigado, líderes! Uma mensagem antes do recesso", "texto": "Queridos líderes e co-líderes de PG, graça e paz!\n\nChegamos ao fim das atividades dos PGs em 2026 e, antes do recesso, eu não podia deixar de parar e dizer: *Muito obrigado*.\n\nObrigado por cada terça (quarta, quinta, sábado…) em que vocês abriram a casa, prepararam o estudo, mandaram mensagem pra quem sumiu, oraram por quem estava passando por luta. Muita gente não vê esse trabalho. Mas o nosso Deus vê.\n\nOlha o que o Senhor fez através de vocês este ano:\n\n77 Pequenos Grupos ativos\n925 pessoas sendo cuidadas semanalmente em PG\nPGs espalhados por 8 regiões — Campus Norte, Sul, Areal, Mangueiral, Peniel, Guará, Ceilândia e Samambaia\nDo Kids ao 60+: adolescentes, jovens, 30+, casais, mulheres… gente de todas as fases da vida encontrando uma família\n74 líderes à frente dos grupos, fora todos os co-líderes que caminharam junto\n\nIsso não é número de planilha. São 925 nomes. Pessoas que foram ouvidas, abraçadas, discipuladas e lembradas. Isso é o Cuidar acontecendo na prática e foi pelas mãos de vocês.\n\n\"Portanto, não nos cansemos de fazer o bem. No momento certo, teremos uma colheita de bênçãos, se não desistirmos.\" (Gálatas 6.9)\n\nAgora é hora de descansar. Aproveitem o recesso com a família, recarreguem, estejam com Jesus sem pressa. Descanso também é obediência.\n\nMas já quero deixar uma semente no coração de vocês para 2027: nosso desafio é \"Ninguém Fica de Fora!\". Queremos que cada pessoa nova que chega aos nossos cultos encontre um PG pra chamar de seu. A meta é crescer 10% — passar de mil pessoas em Pequenos Grupos. E isso só vai acontecer com vocês: com casas abertas, olhar atento pro visitante e novos líderes sendo levantados nos grupos que vocês já pastoreiam.\n\nEntão, enquanto descansam, orem: \"Senhor, quem é a próxima pessoa que eu vou alcançar? Quem no meu PG está pronto pra liderar?\"\n\nNos vemos em 2027 com toda força nos PGs!\n\nCom gratidão e muito carinho,\nPr. Igor\nÁrea do Cuidar – Koinonia", "ate": "2027-01-05", "link": null}];   // vem de scripts/assets/avisos_episkopos.txt
 
 const EVENTOS = [
@@ -1080,6 +1110,7 @@ const TABS = [
   {id:"calendario", label:"Calendário", icon:"cal"}
 ];
 const MAIS = [
+  {id:"licoes", label:"Lições", icon:"book"},
   {id:"manual", label:"Manual dos PGs", icon:"book"},
   {id:"ativos", label:"PGs Ativos", icon:"check"},
   {id:"nao-ativos", label:"PGs Não Ativos", icon:"x"},
@@ -1183,6 +1214,7 @@ function renderGeral(){
 
     <div id="avisosBox"></div>
     <div id="meuPgBox"></div>
+    <div id="licaoBox"></div>
 
     ${(PROX_DEST||PROX_GERAL) ? `<div class="event-banner">
       <div class="eb-icon">${ICONS.cal}</div>
@@ -1227,17 +1259,35 @@ function renderGeral(){
   document.querySelectorAll("#sec-geral [data-go]").forEach(b=>b.addEventListener("click", ()=>showSection(b.dataset.go)));
   renderAvisos();
   renderMeuPg();
+  renderLicaoBox();
   renderSemanaBox();
 }
 
 /* ── Mural de avisos (texto em scripts/assets/avisos_episkopos.txt; expiram sozinhos) ── */
+/* Cabeçalho de bloco: título + selo + abre/fecha (lembra a escolha neste aparelho). */
+function blocoCab(id, icone, titulo, selo, corpo){
+  let fechado = false;
+  try{ fechado = localStorage.getItem("episkopos.cab."+id)==="0"; }catch(e){}
+  return `<section class="bloco ${fechado?"fechado":""}" data-bloco="${id}">
+    <button type="button" class="bloco-cab" aria-expanded="${!fechado}">
+      <span class="bc-ic" aria-hidden="true">${icone}</span><span class="bc-t">${titulo}</span>${selo?`<span class="bc-selo">${selo}</span>`:""}<span class="bc-seta" aria-hidden="true">▾</span>
+    </button>
+    <div class="bloco-corpo">${corpo}</div>
+  </section>`;
+}
+function ligarBlocos(raiz){
+  raiz.querySelectorAll(".bloco-cab").forEach(b=>b.onclick=()=>{
+    const s = b.closest(".bloco"), f = s.classList.toggle("fechado");
+    b.setAttribute("aria-expanded", String(!f));
+    try{ localStorage.setItem("episkopos.cab."+s.dataset.bloco, f?"0":"1"); }catch(e){}
+  });
+}
 function renderAvisos(){
   const box = document.getElementById("avisosBox");
   if(!box) return;
   const hoje = isoData(new Date());
   const vivos = AVISOS.filter(a=>!a.ate || a.ate>=hoje);
-  box.innerHTML = vivos.length ? `<div class="avisos" role="region" aria-label="Avisos da coordenação">
-    <div class="av-lab">Avisos da coordenação</div>
+  const lista = vivos.length ? `<div class="avisos" role="region" aria-label="Quadro de avisos">
     ${vivos.map(a=>`<article class="aviso">
       <h3>${esc(a.titulo)}</h3>
       ${a.texto ? (()=>{
@@ -1246,7 +1296,55 @@ function renderAvisos(){
       })() : ""}
       ${a.link?`<a class="btn-g ghost" href="${esc(a.link)}" target="_blank" rel="noopener">Abrir ↗</a>`:""}
       ${a.ate?`<small>Até ${a.ate.split("-").reverse().join("/")}</small>`:""}
-    </article>`).join("")}</div>` : "";
+    </article>`).join("")}</div>` : `<p class="bloco-vazio">Nenhum aviso da coordenação no momento.</p>`;
+  box.innerHTML = blocoCab("avisos", "📣", "Quadro de avisos", vivos.length ? (vivos.length===1?"1 aviso":vivos.length+" avisos") : "", lista);
+  ligarBlocos(box);
+}
+
+
+/* ── Lições (Substack PGs Koinonia) ── */
+function dataBR(iso){ return iso.split("-").reverse().join("/"); }
+function idadeDias(iso){ return Math.floor((HOJE - new Date(iso+"T12:00:00"))/86400000); }
+function botoesLicao(l){
+  return `<div class="lc-bt">
+    <a class="btn-g" href="${esc(l.url)}" target="_blank" rel="noopener">Ler a lição ↗</a>
+    ${l.pod ? `<a class="btn-g ghost" href="${esc(l.pod)}" target="_blank" rel="noopener">🎧 Ouvir o podcast</a>` : ""}
+  </div>`;
+}
+function renderLicaoBox(){
+  const box = document.getElementById("licaoBox");
+  if(!box) return;
+  if(!LICOES.length){ box.innerHTML = ""; return; }
+  const l = LICOES[0], recente = idadeDias(l.data) <= 10;
+  const corpo = `<div class="licao" role="region" aria-label="Lição dos PGs">
+    <div class="lc-lab">${recente ? "Lição desta semana" : "Última lição publicada · "+dataBR(l.data)}</div>
+    <div class="lc-serie">${esc(l.serie)} · episódio ${l.ep}</div>
+    ${l.sub ? `<div class="lc-sub">${esc(l.sub)}</div>` : ""}
+    ${botoesLicao(l)}
+    <button type="button" class="lc-todas" id="lcTodas">Ver todas as lições →</button>
+  </div>`;
+  box.innerHTML = blocoCab("licao", "📖", "Lições dos PGs", recente ? "Nova" : "", corpo);
+  ligarBlocos(box);
+  document.getElementById("lcTodas").onclick = ()=>showSection("licoes");
+}
+function renderLicoes(){
+  const el = document.getElementById("sec-licoes");
+  if(!el) return;
+  const series = [];
+  LICOES.forEach(l=>{ let s = series.find(x=>x.nome===l.serie); if(!s){ s={nome:l.serie, eps:[]}; series.push(s); } s.eps.push(l); });
+  el.innerHTML = `<div class="section-head">
+      <div class="eyebrow">Material oficial dos PGs</div>
+      <h2>Lições</h2>
+    </div>
+    <p class="lc-intro">A lição da semana é a mesma para todos os PGs. Publicada no Substack <b>PGs Koinonia</b>, com o texto e o podcast de cada episódio.</p>
+    ${series.length ? series.map((s,i)=>`<details class="lc-serie-bloco" ${i===0?"open":""}>
+      <summary>${esc(s.nome)} <span>${s.eps.length} episódio${s.eps.length>1?"s":""}</span></summary>
+      ${s.eps.map(l=>`<div class="lc-ep">
+        <div class="lc-ep-t"><b>Episódio ${l.ep}</b>${l.sub?` · ${esc(l.sub)}`:""}<small>${dataBR(l.data)}</small></div>
+        ${botoesLicao(l)}
+      </div>`).join("")}
+    </details>`).join("") : `<p class="lc-intro">As lições ainda não puderam ser carregadas. Abra o Substack pelo botão abaixo.</p>`}
+    <a class="btn-g ghost lc-sub-link" href="${esc(SUBSTACK_URL)}" target="_blank" rel="noopener">Abrir o Substack PGs Koinonia ↗</a>`;
 }
 
 /* ── Meu PG ── */
@@ -1265,6 +1363,7 @@ function renderMeuPg(){
       <div class="mp-acoes">
         <button type="button" class="btn-g" id="mpDetalhes">Ver detalhes</button>
         ${isAtivo(p) ? `<button type="button" class="btn-g" id="mpPresenca">Registrar presença</button>` : ""}
+        ${LICOES.length ? `<a class="btn-g ghost" href="${esc(LICOES[0].url)}" target="_blank" rel="noopener">Lição da semana ↗</a>` : ""}
         ${isAtivo(p) ? `<button type="button" class="btn-g ghost" id="mpConvidar">Convidar alguém</button>` : ""}
         <button type="button" class="btn-g ghost" id="mpTrocar">Trocar</button>
       </div>
@@ -2238,6 +2337,7 @@ function renderManual(){
 document.getElementById("sections").innerHTML = `
   <div class="section" id="sec-geral"></div>
   <div class="section" id="sec-presenca"></div>
+  <div class="section" id="sec-licoes"></div>
   <div class="section" id="sec-semana"></div>
   <div class="section" id="sec-ativos"></div>
   <div class="section" id="sec-nao-ativos"></div>
@@ -2254,6 +2354,7 @@ renderCampus();
 renderOrganograma();
 renderCalendario();
 renderTreinamento();
+renderLicoes();
 renderManual();
 renderQuickSearch();
 showSection("geral");
